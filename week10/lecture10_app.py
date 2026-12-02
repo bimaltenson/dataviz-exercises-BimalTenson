@@ -17,14 +17,16 @@ import datetime
 # Without caching, the CSV is read from disk on every interaction — slow and wasteful.
 # cache_data stores the result after the first run and reuses it until the file changes
 
+
 @st.cache_data
 def load_data():
-   path = Path(__file__).resolve().parent / 'co2_emissions.csv'
+    path = Path(__file__).resolve().parent / 'co2_emissions.csv'
     df = pd.read_csv(path)
     df['Date'] = pd.to_datetime(df['Year'].astype(str) + '-01-01')
     return df
 
 df = load_data()
+
 
 # --- Page Configutration and title ------------------------------------------
 
